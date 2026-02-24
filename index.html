@@ -1,0 +1,380 @@
+import React, { useState } from 'react';
+import { 
+  BookOpen, 
+  ChefHat, 
+  Users, 
+  GraduationCap, 
+  Heart, 
+  Mail, 
+  MapPin, 
+  ChevronRight, 
+  Menu, 
+  X, 
+  DollarSign, 
+  Briefcase, 
+  Youtube, 
+  Facebook, 
+  Play, 
+  ExternalLink,
+  Quote,
+  Lamp,
+  Globe
+} from 'lucide-react';
+
+const App = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const profileImage = "https://lh3.googleusercontent.com/gg-dl/AOI_d_89TkQptJq8WwdAlMvenPTeREvYCFJvbrb0IT6OZ_HMGYa2UZY0OX4ou6bgJ7UKJe4TOThJonu3zvQCADvn9oMm-fo3DUL9FdI5gZZmwCWZkJ2qR6kP7_GIRLtfMFU4WTxwYghO5CectV8PYKgeBnlZ9YFX2n0xEc3se-K4bcKWg2pbhQ=s1024-rj";
+
+  const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Expertise', href: '#expertise' },
+    { name: 'Media', href: '#media' },
+    { name: 'Impact', href: '#impact' },
+    { name: 'Contact', href: '#contact' },
+  ];
+
+  const expertise = [
+    { title: "Principles of Biblical Finance", icon: <DollarSign className="w-5 h-5" />, desc: "Focusing on stewardship and financial well-being based on his doctoral thesis." },
+    { title: "Inductive Bible Study", icon: <BookOpen className="w-5 h-5" />, desc: "Deep analytical approach to scripture for students and congregations." },
+    { title: "Christian Leadership", icon: <Users className="w-5 h-5" />, desc: "Equipping emerging leaders with biblical principles of administration and governance." },
+    { title: "Spiritual Formation", icon: <Heart className="w-5 h-5" />, desc: "Nurturing the spiritual growth and inner life of believers." },
+  ];
+
+  return (
+    <div className="min-h-screen bg-[#FDFBF7] font-sans text-slate-900 overflow-x-hidden selection:bg-red-100 selection:text-red-900">
+      {/* Navigation */}
+      <nav className="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div className="max-w-7xl mx-auto px-4 md:px-6">
+          <div className="flex justify-between h-16 md:h-20 items-center">
+            <div className="flex-shrink-0 flex flex-col">
+              <span className="text-lg md:text-xl font-serif font-bold tracking-tight text-[#0F172A] leading-none uppercase md:normal-case">Rev. Dr. A. Premkumar</span>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="h-[1px] w-3 bg-red-800"></span>
+                <span className="text-[9px] md:text-[10px] uppercase tracking-widest text-red-900 font-bold">Minister • Educator • Mentor</span>
+              </div>
+            </div>
+            
+            {/* Desktop Nav */}
+            <div className="hidden md:flex items-center space-x-8">
+              {navLinks.map((link) => (
+                <a key={link.name} href={link.href} className="text-slate-500 hover:text-red-900 text-xs font-bold uppercase tracking-widest transition-colors">
+                  {link.name}
+                </a>
+              ))}
+              <div className="flex items-center gap-3 border-l pl-6 border-slate-200">
+                <a href="https://www.facebook.com/prem.kumar.442962" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-[#1877F2] transition-colors">
+                  <Facebook size={18} />
+                </a>
+                <a href="https://www.youtube.com/@premkumararumugam7732" target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-[#FF0000] transition-colors">
+                  <Youtube size={18} />
+                </a>
+              </div>
+            </div>
+
+            <div className="md:hidden">
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-600 p-2 focus:outline-none">
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile Nav Overlay */}
+        {isMenuOpen && (
+          <div className="md:hidden absolute top-16 left-0 w-full bg-white border-b border-slate-200 py-6 px-6 space-y-4 shadow-xl">
+            {navLinks.map((link) => (
+              <a key={link.name} href={link.href} className="block text-sm font-bold uppercase tracking-widest text-slate-700" onClick={() => setIsMenuOpen(false)}>
+                {link.name}
+              </a>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* Profile Header Space Section */}
+      <section className="pt-16 md:pt-20">
+        {/* Banner Area */}
+        <div className="h-40 md:h-64 bg-[#0F172A] relative overflow-hidden">
+          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/pinstriped-suit.png')]"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-red-900/20 to-transparent"></div>
+          {/* Decorative geometric cross overlay */}
+          <div className="absolute right-10 top-1/2 -translate-y-1/2 opacity-10">
+            <svg width="200" height="200" viewBox="0 0 100 100" fill="none" stroke="white" strokeWidth="0.5">
+              <path d="M50 0V100M0 40H100" />
+            </svg>
+          </div>
+        </div>
+
+        {/* Profile Picture & Identity Area */}
+        <div className="max-w-7xl mx-auto px-4 md:px-6 relative z-10">
+          <div className="flex flex-col md:flex-row items-center md:items-end gap-6 md:gap-10 -mt-20 md:-mt-32">
+            {/* The Space-optimized Profile Picture */}
+            <div className="relative group">
+              <div className="absolute -inset-1 bg-gradient-to-tr from-amber-500 to-red-900 rounded-[2.5rem] blur opacity-25"></div>
+              <div className="relative w-40 h-40 md:w-64 md:h-64 rounded-[2rem] md:rounded-[2.5rem] bg-white border-4 md:border-8 border-white shadow-2xl overflow-hidden">
+                <img 
+                  src={profileImage} 
+                  alt="Rev. Dr. A. Premkumar" 
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  onError={(e) => { e.target.style.display = 'none'; if(e.target.nextSibling) e.target.nextSibling.style.display = 'flex'; }}
+                />
+                <div style={{display: 'none'}} className="absolute inset-0 items-center justify-center bg-slate-100">
+                  <Users className="w-16 h-16 text-slate-300" />
+                </div>
+              </div>
+              {/* Achievement Badge */}
+              <div className="absolute -bottom-2 -right-2 md:bottom-4 md:-right-4 px-4 py-2 md:px-5 md:py-3 bg-red-900 text-white rounded-lg shadow-xl border-2 md:border-4 border-white z-20">
+                <div className="text-center">
+                  <div className="text-xs md:text-sm font-serif italic">Doctorate</div>
+                  <div className="text-[8px] md:text-[9px] font-bold uppercase tracking-widest opacity-80">Leadership</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Text Identity */}
+            <div className="text-center md:text-left pb-4 flex-1">
+              <div className="inline-flex items-center gap-2 mb-2">
+                <span className="w-6 h-[1px] bg-amber-600"></span>
+                <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-700">26 Years Ordained Ministry</span>
+              </div>
+              <h1 className="text-3xl md:text-5xl lg:text-6xl font-serif text-[#0F172A] leading-tight mb-2">
+                Rev. Dr. A. Premkumar
+              </h1>
+              <p className="text-slate-500 text-sm md:text-lg font-light max-w-2xl leading-relaxed">
+                Academic Leader and Assemblies of God Minister dedicated to equipping the global church through Biblical Financial Stewardship and Spiritual Formation.
+              </p>
+            </div>
+
+            {/* CTA Buttons */}
+            <div className="flex flex-col sm:flex-row gap-3 pb-4 w-full md:w-auto">
+              <a href="#contact" className="px-8 py-3 bg-[#0F172A] text-white text-[10px] font-bold uppercase tracking-widest hover:bg-red-900 transition-all rounded-sm text-center">
+                Contact Office
+              </a>
+              <a href="https://www.youtube.com/@premkumararumugam7732" target="_blank" className="px-8 py-3 border border-slate-200 text-[#0F172A] text-[10px] font-bold uppercase tracking-widest hover:border-red-900 transition-all rounded-sm text-center flex items-center justify-center gap-2">
+                <Youtube size={14} className="text-red-600" /> Watch Teachings
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Scriptural Spotlight */}
+      <section className="mt-16 py-12 bg-white border-y border-slate-100">
+        <div className="max-w-4xl mx-auto px-6 text-center">
+          <Quote className="w-8 h-8 text-amber-600/20 mx-auto mb-4" />
+          <p className="font-serif italic text-xl md:text-2xl text-slate-700 leading-relaxed">
+            "The earth is the Lord's, and everything in it, the world, and all who live in it."
+          </p>
+          <p className="mt-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">Psalm 24:1 — A Foundation for Stewardship</p>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 md:py-32 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            <div className="lg:col-span-7 space-y-8">
+              <h2 className="text-sm font-bold text-red-900 uppercase tracking-[0.3em]">The Theological Journey</h2>
+              <h3 className="text-3xl md:text-4xl font-serif text-slate-900 leading-tight">Academic Rigor & <br />A Pastoral Heart</h3>
+              <div className="prose prose-slate max-w-none text-slate-600 space-y-6 text-base md:text-lg leading-relaxed font-light">
+                <p>
+                  From a diverse background, Prem accepted the Lord at 19 and has had a deep passion for serving Him ever since. At the age of 36, Pastor Prem returned to India in response to God's call, embarking on a twenty-year journey pastoring a thriving urban church in India’s Silicon Valley. 
+                </p>
+                <p>
+                  His background as a <strong className="text-slate-900 font-medium">professionally trained chef</strong> from IHM Chennai and his tenure with the Taj Group provided a unique foundation of excellence and service that he brought into his ministry.
+                </p>
+                <p>
+                  Recently completing his doctorate in Christian Leadership from SABC, his thesis focused on <strong className="text-slate-900 font-medium italic">Biblical financial stewardship</strong>—a subject he now teaches to the next generation of ministry leaders.
+                </p>
+              </div>
+            </div>
+            
+            <div className="lg:col-span-5 space-y-6">
+              <div className="p-8 bg-[#FAF9F6] rounded-2xl border border-slate-100">
+                <div className="flex items-center gap-4 mb-6">
+                  <GraduationCap className="text-red-900" size={24} />
+                  <h4 className="font-bold text-xs uppercase tracking-widest text-slate-900">Academic Credentials</h4>
+                </div>
+                <div className="space-y-4">
+                  <div className="pb-4 border-b border-slate-200">
+                    <div className="text-lg font-serif">Doctor of Ministry (Leadership)</div>
+                    <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">Southern Asia Bible College</div>
+                  </div>
+                  <div className="pb-4 border-b border-slate-200">
+                    <div className="text-lg font-serif">Master of Theology</div>
+                    <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">SAIACS Bangalore</div>
+                  </div>
+                  <div className="pb-4">
+                    <div className="text-lg font-serif">Hospitality Management</div>
+                    <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest">IHM Chennai (Chef Trained)</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Expertise Section */}
+      <section id="expertise" className="py-20 bg-[#0F172A] text-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="mb-16">
+            <h2 className="text-xs font-bold text-amber-500 uppercase tracking-[0.4em] mb-4">Educational Domains</h2>
+            <h3 className="text-3xl md:text-4xl font-serif">Course Curricula & Training</h3>
+          </div>
+          
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {expertise.map((item, idx) => (
+              <div key={idx} className="p-8 bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all group">
+                <div className="w-12 h-12 rounded-lg bg-red-900/40 flex items-center justify-center text-amber-500 mb-6 group-hover:scale-110 transition-transform">
+                  {item.icon}
+                </div>
+                <h4 className="text-lg font-serif mb-4 text-slate-100">{item.title}</h4>
+                <p className="text-sm text-slate-400 leading-relaxed font-light">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Media & Resources Section */}
+      <section id="media" className="py-20 bg-white">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+            <div>
+              <h2 className="text-xs font-bold text-red-900 uppercase tracking-[0.4em] mb-4">Teaching Gallery</h2>
+              <h3 className="text-3xl md:text-4xl font-serif text-slate-900">Multimedia Resources</h3>
+            </div>
+            <a href="https://www.youtube.com/@premkumararumugam7732" target="_blank" className="px-6 py-3 bg-red-600 text-white text-[10px] font-bold uppercase tracking-widest hover:bg-red-700 transition-colors flex items-center gap-2">
+              <Youtube size={16} /> All Lessons
+            </a>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-8 group relative rounded-2xl overflow-hidden bg-slate-900 h-[300px] md:h-[450px]">
+              <img 
+                src="http://googleusercontent.com/image_generation_content/1" 
+                alt="Biblical Wisdom Playlist" 
+                className="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-transparent to-transparent"></div>
+              <div className="absolute bottom-8 left-8 right-8">
+                <h4 className="text-2xl md:text-4xl font-serif mb-4">Biblical Wisdom: Leadership Series</h4>
+                <button className="flex items-center gap-3 bg-white text-slate-900 px-6 py-3 rounded-sm text-[10px] font-bold uppercase tracking-widest">
+                  <Play size={14} fill="currentColor" /> Watch Playlist
+                </button>
+              </div>
+            </div>
+            <div className="lg:col-span-4 flex flex-col gap-4">
+              {[
+                { title: "Principles of Biblical Finance", type: "Teaching" },
+                { title: "Leadership Seminar", type: "Equipping" },
+                { title: "Missions Outlook", type: "Perspective" }
+              ].map((video, idx) => (
+                <div key={idx} className="p-6 bg-slate-50 border border-slate-100 rounded-xl hover:border-red-900/30 transition-all cursor-pointer group">
+                  <div className="text-[8px] font-bold text-red-900 uppercase tracking-widest mb-2">{video.type}</div>
+                  <h5 className="font-serif text-lg text-slate-900 group-hover:text-red-900 transition-colors">{video.title}</h5>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Social Impact Section */}
+      <section id="impact" className="py-20 bg-[#FAF9F6]">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid lg:grid-cols-2 gap-16 items-center">
+            <div className="order-2 lg:order-1 space-y-8">
+              <h2 className="text-xs font-bold text-red-900 uppercase tracking-[0.3em]">Compassion in Action</h2>
+              <h3 className="text-3xl md:text-4xl font-serif text-slate-900">Serving the Urban Poor</h3>
+              <p className="text-lg text-slate-600 font-light leading-relaxed">
+                Alongside Cynthia, Pastor Prem runs an education center for underprivileged children, offering free tuition and spoken English classes to bridge knowledge gaps.
+              </p>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="p-6 bg-white border border-slate-100 shadow-sm rounded-xl">
+                  <div className="text-3xl font-serif text-red-900">Free</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400 mt-1">Tuition Support</div>
+                </div>
+                <div className="p-6 bg-white border border-slate-100 shadow-sm rounded-xl">
+                  <div className="text-3xl font-serif text-red-900">Skills</div>
+                  <div className="text-[10px] font-bold uppercase text-slate-400 mt-1">Spoken English</div>
+                </div>
+              </div>
+            </div>
+            <div className="order-1 lg:order-2">
+              <div className="aspect-square bg-slate-200 rounded-3xl overflow-hidden shadow-2xl flex items-center justify-center relative group">
+                <Heart size={80} className="text-red-900/20 group-hover:scale-110 transition-transform duration-500" strokeWidth={1} />
+                <div className="absolute inset-0 bg-red-900/5 group-hover:bg-transparent transition-all"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Legacy */}
+      <section className="py-20 bg-[#0F172A] text-white">
+        <div className="max-w-4xl mx-auto px-6 text-center space-y-8">
+          <div className="inline-flex items-center gap-3">
+            <span className="w-8 h-[1px] bg-slate-700"></span>
+            <span className="text-xs font-bold uppercase tracking-widest text-slate-500">Family & Roots</span>
+            <span className="w-8 h-[1px] bg-slate-700"></span>
+          </div>
+          <p className="text-2xl md:text-3xl font-serif leading-relaxed italic text-slate-300">
+            "Prem and Cynthia reside in Bangalore, proud parents of Ajith and Samuel, and delighted grandparents to Jonah."
+          </p>
+          <div className="flex flex-wrap justify-center gap-8 text-sm font-light text-slate-400">
+             <div className="flex items-center gap-3"><MapPin size={16} className="text-amber-600" /> Bangalore, India</div>
+             <div className="flex items-center gap-3"><Globe size={16} className="text-amber-600" /> Global Perspective</div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer / Contact */}
+      <footer id="contact" className="bg-white pt-20 pb-12 border-t border-slate-100">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-20">
+            <div className="lg:col-span-2 space-y-6">
+              <span className="text-xl font-serif font-bold text-slate-900 block">Rev. Dr. A. Premkumar</span>
+              <p className="text-slate-500 text-sm font-light max-w-sm">
+                Minister of the Assemblies of God, dedicated to equipping emerging leaders through academic depth and spiritual passion.
+              </p>
+              <div className="flex gap-4">
+                <a href="https://www.facebook.com/prem.kumar.442962" target="_blank" className="p-2.5 rounded-lg border border-slate-100 text-slate-400 hover:text-[#1877F2] hover:border-[#1877F2] transition-all">
+                  <Facebook size={18} />
+                </a>
+                <a href="https://www.youtube.com/@premkumararumugam7732" target="_blank" className="p-2.5 rounded-lg border border-slate-100 text-slate-400 hover:text-[#FF0000] hover:border-[#FF0000] transition-all">
+                  <Youtube size={18} />
+                </a>
+              </div>
+            </div>
+            
+            <div>
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-red-900 mb-6">Navigation</h4>
+              <ul className="space-y-3 text-sm font-light text-slate-500">
+                {navLinks.map(link => (
+                  <li key={link.name}><a href={link.href} className="hover:text-red-900 transition-colors">{link.name}</a></li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-red-900 mb-6">Get In Touch</h4>
+              <ul className="space-y-4 text-sm font-light text-slate-500">
+                <li className="flex items-center gap-3"><Mail size={16} className="text-amber-600" /> contact@pastorprem.org</li>
+                <li className="flex items-center gap-3"><Briefcase size={16} className="text-amber-600" /> Brookfield, Bangalore</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="border-t border-slate-50 pt-8 flex flex-col md:flex-row justify-between items-center gap-6 text-[10px] font-bold uppercase tracking-[0.3em] text-slate-400">
+            <div>© {new Date().getFullYear()} Rev. Dr. A. Premkumar</div>
+            <div>Soli Deo Gloria</div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
